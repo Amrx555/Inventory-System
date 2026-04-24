@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BookIt — Appointment System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="logo">BookIt</div>
+  <div class="header-stats">
+    <div class="stat-pill" id="statTotal">📅 0 Total</div>
+    <div class="stat-pill confirmed" id="statConfirmed">✅ 0 Confirmed</div>
+    <div class="stat-pill pending" id="statPending">⏳ 0 Pending</div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- FORM -->
+  <div class="form-card">
+    <div class="form-card-header">
+      <h2 class="form-title">New Appointment</h2>
+      <p class="form-sub">Fill in the details to book your slot</p>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="e.g. John Smith"/>
+      </div>
+      <div class="field">
+        <label for="service">Service</label>
+        <select id="service">
+          <option value="">— Select Service —</option>
+          <option value="Consultation">🩺 Consultation</option>
+          <option value="Hair Cut">✂️ Hair Cut</option>
+          <option value="Massage">💆 Massage</option>
+          <option value="Dental Check">🦷 Dental Check</option>
+          <option value="Personal Training">🏋️ Personal Training</option>
+          <option value="Skin Care">✨ Skin Care</option>
+          <option value="Other">📋 Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">Date</label>
+        <input type="date" id="date"/>
+      </div>
+      <div class="field">
+        <label for="time">Time</label>
+        <input type="time" id="time"/>
+      </div>
+      <div class="field">
+        <label for="notes">Notes <span class="optional">(optional)</span></label>
+        <input type="text" id="notes" placeholder="Any special requests…"/>
+      </div>
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status">
+          <option value="Pending">⏳ Pending</option>
+          <option value="Confirmed">✅ Confirmed</option>
+        </select>
+      </div>
+    </div>
+    <button class="book-btn" id="bookBtn" onclick="book()">
+      <span id="bookBtnText">Book Appointment</span>
+    </button>
+    <button type="button" class="cancel-edit-btn" id="cancelEditBtn" onclick="cancelEdit()">
+      Cancel Edit
+    </button>
+  </div>
+
+  <!-- LIST -->
+  <div class="bookings-section">
+    <div class="bookings-header">
+      <h2 class="section-title">Appointments</h2>
+      <div class="bookings-controls">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search name or service…" oninput="renderBookings()"/>
+        </div>
+        <select class="sort-select" id="sortSelect" onchange="renderBookings()" title="Sort appointments">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="name">By Name</option>
+          <option value="status">By Status</option>
+        </select>
+        <select class="sort-select" id="filterStatus" onchange="renderBookings()" title="Filter by status">
+          <option value="all">All Status</option>
+          <option value="Confirmed">✅ Confirmed</option>
+          <option value="Pending">⏳ Pending</option>
+          <option value="Cancelled">❌ Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div id="list"></div>
+  </div>
+
+</div>
+
+<div id="toast-container"></div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-icon" id="modalIcon"></div>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <p class="modal-msg" id="modalMsg"></p>
+    <div class="modal-actions">
+      <button class="modal-confirm" id="modalConfirmBtn">Confirm</button>
+      <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
